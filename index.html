@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAFZ STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    overflow-x:hidden;
+    min-height:100vh;
+    color:white;
+}
+
+/* =========================
+   INTRO ANIMATION
+========================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    z-index:999999;
+    animation:introHide 1.5s forwards;
+    animation-delay:4s;
+}
+
+.intro-bg{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#4cc9ff22 0%,transparent 25%),
+    radial-gradient(circle,#ffffff11 0%,transparent 20%);
+    background-size:200px 200px;
+    animation:bgMove 20s linear infinite;
+    filter:blur(10px);
+}
+
+.intro-content{
+    position:relative;
+    text-align:center;
+    z-index:2;
+    animation:introZoom 2s ease;
+}
+
+.intro-content img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #4cc9ff;
+    box-shadow:
+    0 0 20px #4cc9ff,
+    0 0 50px #4cc9ff;
+    animation:profileFloat 3s ease-in-out infinite;
+}
+
+.intro-content h1{
+    margin-top:20px;
+    color:white;
+    font-size:45px;
+    letter-spacing:4px;
+    text-shadow:
+    0 0 10px #4cc9ff,
+    0 0 25px #4cc9ff;
+    animation:textGlow 2s infinite alternate;
+}
+
+.intro-content p{
+    margin-top:10px;
+    color:#ccc;
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+    transition:1s;
+}
+
+.loader h1{
+    color:#4cc9ff;
+    font-size:35px;
+    animation:pulse 1s infinite;
+}
+
+.loader p{
+    color:#aaa;
+    margin-top:10px;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:url('https://files.catbox.moe/9oacys.jpg') center/cover no-repeat;
+    filter:blur(16px);
+    transform:scale(1.1);
+    z-index:-3;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:-2;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:float 15s linear infinite;
+    opacity:0.5;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:430px;
+    max-width:95%;
+    margin:auto;
+    padding:30px 15px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile{
+    text-align:center;
+    margin-bottom:25px;
+    animation:fadeUp 1s ease;
+}
+
+.profile img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #4cc9ff;
+    box-shadow:0 0 25px #4cc9ff;
+}
+
+.profile h1{
+    margin-top:15px;
+    font-size:32px;
+    font-weight:700;
+}
+
+.profile p{
+    color:#ccc;
+    margin-top:5px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.socials a{
+    width:45px;
+    height:45px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    text-decoration:none;
+    color:white;
+    font-size:22px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    transform:translateY(-5px) scale(1.1);
+    background:#4cc9ff;
+    color:black;
+}
+
+/* =========================
+   LINK BOX
+========================= */
+
+.link-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:rgba(35,35,35,0.78);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:20px;
+
+    padding:13px;
+
+    margin-bottom:16px;
+
+    text-decoration:none;
+
+    color:white;
+
+    transition:0.3s;
+
+    animation:fadeUp 1s ease;
+}
+
+.link-box:hover{
+    transform:translateY(-5px) scale(1.02);
+    border:1px solid #4cc9ff;
+    box-shadow:0 0 20px rgba(76,201,255,0.4);
+}
+
+.link-box img{
+    width:55px;
+    height:55px;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+.link-text{
+    flex:1;
+}
+
+.link-text h2{
+    font-size:15px;
+    font-weight:600;
+}
+
+.link-text p{
+    font-size:11px;
+    color:#bdbdbd;
+    margin-top:2px;
+}
+
+.dots{
+    font-size:20px;
+    color:#aaa;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#888;
+    font-size:12px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pulse{
+    0%{opacity:0.5;}
+    50%{opacity:1;}
+    100%{opacity:0.5;}
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-10vh);
+    }
+}
+
+@keyframes introZoom{
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes profileFloat{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes textGlow{
+    from{
+        text-shadow:
+        0 0 10px #4cc9ff,
+        0 0 20px #4cc9ff;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #4cc9ff,
+        0 0 50px #4cc9ff,
+        0 0 80px #4cc9ff;
+    }
+}
+
+@keyframes bgMove{
+    from{
+        transform:translate(0,0) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-200px,-200px) rotate(360deg);
+    }
+}
+
+@keyframes introHide{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .profile h1{
+        font-size:27px;
+    }
+
+    .link-text h2{
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="https://files.catbox.moe/6r8x9n.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+
+    <div class="intro-bg"></div>
+
+    <div class="intro-content">
+
+        <img src="https://files.catbox.moe/ptyqv7.jpg">
+
+        <h1>RAFZ STORE</h1>
+
+        <p>WELCOME TO MY WEBSITE</p>
+
+    </div>
+
+</div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+    <h1>RAFZ STORE</h1>
+    <p>loading...</p>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- PARTICLES -->
+<div class="particles">
+
+<span style="left:10%;animation-duration:12s;"></span>
+<span style="left:20%;animation-duration:18s;"></span>
+<span style="left:35%;animation-duration:10s;"></span>
+<span style="left:50%;animation-duration:16s;"></span>
+<span style="left:65%;animation-duration:13s;"></span>
+<span style="left:80%;animation-duration:20s;"></span>
+<span style="left:90%;animation-duration:14s;"></span>
+
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <!-- PROFILE -->
+    <div class="profile">
+
+        <img src="https://files.catbox.moe/ptyqv7.jpg">
+
+        <h1>rafzsetur</h1>
+
+        <p>jb amanah dan terpercaya</p>
+
+        <div class="socials">
+
+            <a href="https://wa.me/6285893006102">🟢</a>
+
+            <a href="https://tiktok.com/@rafzstorergnbogor">🎵</a>
+
+            <a href="https://instagram.com/">📷</a>
+
+        </div>
+
+    </div>
+
+    <!-- LINK 1 -->
+    <a class="link-box" href="https://sociabuzz.com/rafzstore/tribe">
+
+        <img src="https://files.catbox.moe/lcca9p.jpg">
+
+        <div class="link-text">
+            <h2>Donate Me</h2>
+            <p>support rafz store disini</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <!-- LINK 2 -->
+    <a class="link-box" href="https://whatsapp.com/channel/0029VbCN1VHBFLgSXi5VSn43">
+
+        <img src="https://files.catbox.moe/tvbo1j.jpg">
+
+        <div class="link-text">
+            <h2>Saluran RAFZ</h2>
+            <p>all info stok & update</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <!-- LINK 3 -->
+    <a class="link-box" href="https://chat.whatsapp.com/LKwqbWo59UkJy7na2eyKiI">
+
+        <img src="https://files.catbox.moe/tvbo1j.jpg">
+
+        <div class="link-text">
+            <h2>Group Buyer RAFZ</h2>
+            <p>pake rekber biar aman</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <!-- LINK 4 -->
+    <a class="link-box" href="https://noperaf.vercel.app/">
+
+        <img src="https://files.catbox.moe/lcca9p.jpg">
+
+        <div class="link-text">
+            <h2>Payment RAFZ</h2>
+            <p>semua pembayaran disini</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <!-- LINK 5 -->
+    <a class="link-box" href="https://wa.me/6285893006102">
+
+        <img src="https://files.catbox.moe/lcca9p.jpg">
+
+        <div class="link-text">
+            <h2>WhatsApp Admin</h2>
+            <p>chat admin langsung</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <!-- LINK 6 -->
+    <a class="link-box" href="https://tiktok.com/@rafzstorergnbogor">
+
+        <img src="https://files.catbox.moe/lcca9p.jpg">
+
+        <div class="link-text">
+            <h2>TikTok RAFZ</h2>
+            <p>konten & testimoni</p>
+        </div>
+
+        <div class="dots">›</div>
+
+    </a>
+
+    <div class="footer">
+        © 2026 RAFZ STORE
+    </div>
+
+</div>
+
+<script>
+
+/* LOADER */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document.getElementById("loader").style.opacity="0";
+
+        setTimeout(()=>{
+
+            document.getElementById("loader").style.display="none";
+
+        },1000)
+
+    },2000)
+
+})
+
+</script>
+
+</body>
+</html>
